@@ -36,7 +36,21 @@ function install() {
 }
 
 try {
+  const args = process.argv.slice(2);
+  if (args.some(arg => arg !== '--skip-library')) {
+    throw new Error('Usage: install-edt [--skip-library]');
+  }
   install();
+  if (!args.includes('--skip-library')) {
+    console.log('Checking the offline toolkit library...');
+    const { spawnSync } = require('node:child_process');
+    const result = spawnSync('python3', [path.join(target, 'scripts/import_sources.py'),
+      '--download', '--missing-only'], { stdio: 'inherit' });
+    if (result.error || result.status !== 0) {
+      throw new Error('Skill installed; library build incomplete. Check Python 3, mutool and IBM connectivity, then rerun to resume.');
+    }
+    console.log('Offline toolkit library ready.');
+  }
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

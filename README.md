@@ -4,17 +4,17 @@ An independently maintained skill for applying IBM Enterprise Design Thinking to
 
 ## Install and update
 
-With Node.js 18+ and npm installed, run:
+With Node.js 18+, npm, Python 3, and MuPDF’s `mutool` installed, run:
 
 ```sh
 npx --yes github:iserje/enterprise-design-thinking#main
 ```
 
-This installs the skill under `~/.bob/skills/enterprise-design-thinking`. Start a fresh Bob session. Rerun the command to install an updated version. For a reproducible installation, replace `main` with a commit SHA. A private repository requires Git access. No npm registry publication is required.
+This installs the skill under `~/.bob/skills/enterprise-design-thinking`. It downloads the 29 IBM toolkit decks on first install and converts them into local Markdown. The installer prints each missing deck as it downloads and converts it. Subsequent installs reuse matching extracts and resume incomplete builds. Append `--skip-library` for the core skill alone. Start a fresh Bob session. Rerun the command to install an updated version. For a reproducible installation, replace `main` with a commit SHA. A private repository requires Git access. No npm registry publication is required.
 
 To run directly from a local checkout, use `npx --yes --package=. install-edt` in the repository root. Updates replace the bundled skill files and preserve the optional offline library. For a linked development installation, update the source checkout directly.
 
-## Build the optional offline library
+## Refresh decks or add local briefs
 
 With Python 3 and MuPDF's `mutool` on PATH, run from the repository root:
 
