@@ -1,0 +1,8 @@
+{
+  "name": "@iserje/enterprise-design-thinking",
+  "version": "0.1.0",
+  "description": "Install the Enterprise Design Thinking skill for IBM Bob",
+  "bin": { "install-edt": "bin/install.cjs" },
+  "files": ["bin/install.cjs", "SKILL.md", "references/toolkit.md", "scripts/import_sources.py"],
+  "engines": { "node": ">=18" }
+}
